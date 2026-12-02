@@ -4,7 +4,7 @@ import { WEATHER_LABEL } from '../world/Environment.js';
 import { LEVEL_XP } from '../economy/Economy.js';
 
 const $ = (id) => document.getElementById(id);
-const el = Object.fromEntries(['clock', 'weather', 'money', 'level', 'xpbar', 'nsName', 'nsDist', 'nsDelta', 'arrow', 'nextstop', 'prompt', 'pax', 'sat', 'satbar', 'enbar', 'enlabel', 'limit',
+const el = Object.fromEntries(['line', 'clock', 'weather', 'money', 'level', 'xpbar', 'nsName', 'nsDist', 'nsDelta', 'arrow', 'nextstop', 'prompt', 'pax', 'sat', 'satbar', 'enbar', 'enlabel', 'limit',
   'kmh', 'gear', 'hb', 'lights', 'indL', 'indR', 'view', 'help', 'dial', 'toasts', 'event', 'minimap', 'mapfull', 'maparea', 'door', 'ramp'].map((i) => [i, $(i)]));
 const dg = el.dial.getContext('2d');
 const stopEdge = (s) => s.stop.edgeIndex;
@@ -55,6 +55,7 @@ export class Hud {
     el.dial.style.display = 'none'; // le combiné 3D de la cabine remplace ce cadran 2D
     if (g.rig.cabin) drawDial(kmh);
 
+    el.line.textContent = s.active ? s.line.name : 'Hors service';
     el.clock.textContent = g.env.clock;
     el.weather.textContent = WEATHER_LABEL[g.env.weather];
     el.money.textContent = `${Math.round(e.d.money).toLocaleString('fr-FR')} €`;
@@ -67,7 +68,7 @@ export class Hud {
     el.satbar.style.background = s.satisfaction > 60 ? '#3ddc84' : s.satisfaction > 30 ? '#ffb000' : '#ff453a';
     el.enbar.style.width = `${v.energy * 100}%`;
     el.enbar.style.background = v.energy > 0.2 ? '#4aa3ff' : '#ff453a';
-    el.enlabel.textContent = v.stats.electric ? '⚡ Batterie' : '⛽ Carburant';
+    el.enlabel.textContent = v.stats.electric ? 'Batterie' : 'Carburant';
     el.limit.textContent = g.rules.limit;
 
     el.event.textContent = g.events.label;

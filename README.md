@@ -1,4 +1,6 @@
-# Bus City Simulator
+# Terminus
+
+Ancien nom : Bus City Simulator. Dossier et clés de sauvegarde inchangés.
 
 Simulateur de conducteur de bus dans une ville en grille (10 x 10 carrefours) : on prend des passagers aux arrêts de lignes, on respecte le code de la route, on gagne de l'argent et de l'XP, et on agrandit sa flotte et son réseau.
 
@@ -19,10 +21,10 @@ Three.js seul (copie locale dans `lib/`, r186), aucun npm. La ville est génér�
 Les modules ES exigent un serveur HTTP (le double-clic sur `index.html` ne marche pas) :
 
 ```
-python -m http.server 5200
+npx --yes http-server . -p 5180 -c-1 -o
 ```
 
-Puis http://localhost:5200
+puis http://localhost:5180/loisirs/bus-city-simulator/
 
 ## Touches
 
@@ -51,6 +53,12 @@ Résumé de ce que fait le code, tenu à jour à chaque modification : le lire s
 - **Bus** : `assets/models/town-bus.glb` (`src/bus/Vehicle.js`) ; trafic `npc/*.glb` (`src/traffic/Kits.js`) ; piétons et voyageurs `proportional_low_poly_man__free_download.glb`.
 - **Caméras (C, `src/camera.js`)** : Vue externe, Cabine conducteur, Intérieur passagers.
 - **Sauvegarde** : `busCitySimulator.save.v1`.
+- **DA passe 2 (2026-12-02, régulation du réseau)** : sobre, une police de texte (IBM Plex Sans) et une de chiffres (IBM Plex Mono), un accent ambre (titre, ligne choisie, bouton Jouer). Menu : colonne latérale (`.side` : titre « Terminus » dans une girouette, pages Réseau / Flotte / Bilan / Réglages, bouton `.play` « Jouer ») et page à droite (`.main`). Réseau : plan à 45° et horizontal (`ROUTE` et `plan()` dans `Menu.js`), arrêts numérotés de la ligne choisie, fiche de ligne et liste des arrêts. Règlement et amendes : sous-page du Bilan (`sub:code`). HUD : girouette en haut (`#topbar`), prochain arrêt, caisse (`#side`), pupitre à trois cases (`#speedbox`) ; les voyants non utilisés sont `hidden`. Menu ouvert : HUD masqué (classe `body.home`), jeu visible en fond. Chargement : titre dans une girouette (`style.css`, `.gl-head`).
+- Pages du menu : `window.game.menu.act('tab:service|garage|carriere|reglages')`, puis `window.game.menu.toggle(true)`. Règlement : `window.game.menu.act('tab:carriere')` puis `window.game.menu.act('sub:code')`.
+- Son : clé `busCitySimulator.volume.v1`.
+- Pause : `#pause` (ou Échap / Tab). Bouton de départ : `#menu .play` (« Jouer »).
+- Ancien nom : « Bus City Simulator » (passe 1 et 2). Le nom du dossier, les clés localStorage et les ids sont inchangés.
+- Retiré de l'habillage commun : `data-menu` (le bloc de présentation commun), boussole et carte (`data-hk-skip="map compass pause"`), classes `hk-*`.
 
 ## Crédits des modèles 3D
 

@@ -224,9 +224,9 @@ class Game {
       const rate = 0.05 * dt;
       v.energy = Math.min(1, v.energy + rate);
       e.addMoney(-rate * (v.stats.electric ? 50 : 120));
-      this.chargePrompt = v.stats.electric ? '⚡ Recharge en cours…' : '⛽ Plein en cours…';
+      this.chargePrompt = v.stats.electric ? 'Recharge en cours…' : 'Plein en cours…';
     } else if (at && v.energy < 0.3) this.chargePrompt = 'Arrêtez-vous pour faire le plein';
-    if (v.energy < 0.15 && !this.lowWarned) { this.lowWarned = true; this.toast(v.stats.electric ? 'Batterie faible : rejoignez une borne ⚡' : 'Réservoir presque vide : rejoignez une station ⛽', 'warn'); }
+    if (v.energy < 0.15 && !this.lowWarned) { this.lowWarned = true; this.toast(v.stats.electric ? 'Batterie faible : rejoignez une borne' : 'Réservoir presque vide : rejoignez une station', 'warn'); }
     if (v.energy > 0.3) this.lowWarned = false;
     if (v.energy <= 0) {
       this.dead = (this.dead ?? 0) + dt;

@@ -1,11 +1,21 @@
 // Web Audio, aucun fichier. Le contexte démarre au premier appui (politique d'autoplay).
+// Volume choisi dans le menu Réglages : clé à part, la sauvegarde de partie n'est pas touchée.
+const VOL_KEY = 'busCitySimulator.volume.v1';
 export class GameAudio {
-  constructor() { this.ctx = null; }
+  constructor() {
+    this.ctx = null;
+    try { const v = parseFloat(localStorage.getItem(VOL_KEY)); this.vol = Number.isFinite(v) ? v : 1; } catch { this.vol = 1; } // 1 = niveau d'origine (gain 0,7)
+  }
+  setVolume(v) {
+    this.vol = v;
+    try { localStorage.setItem(VOL_KEY, String(v)); } catch { /* stockage indisponible */ }
+    if (this.out) this.out.gain.value = 0.7 * v;
+  }
 
   unlock() {
     if (this.ctx) { this.ctx.resume?.(); return; }
     const ctx = this.ctx = new AudioContext();
-    const out = this.out = ctx.createGain(); out.gain.value = 0.7; out.connect(ctx.destination);
+    const out = this.out = ctx.createGain(); out.gain.value = 0.7 * this.vol; out.connect(ctx.destination);
     const make = (type, f) => { const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; o.start(); return o; };
     // moteur : dent de scie filtrée + sinus pour l'électrique
     this.engine = { o: make('sawtooth', 50), o2: make('square', 25), g: ctx.createGain(), f: ctx.createBiquadFilter() };
