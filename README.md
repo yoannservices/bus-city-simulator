@@ -24,7 +24,7 @@ Les modules ES exigent un serveur HTTP (le double-clic sur `index.html` ne march
 npx --yes http-server . -p 5180 -c-1 -o
 ```
 
-puis http://localhost:5180/loisirs/bus-city-simulator/
+puis http://localhost:5180/loisirs/terminus/
 
 ## Touches
 
